@@ -14,6 +14,7 @@ export function DoctorDashboard() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <PendingSection titleKey="patientsSection" />
         <PendingSection titleKey="visitsSection" />
+        <PendingSection titleKey="onlineVisitsSection" />
         <PendingSection titleKey="alertsSection" />
       </div>
     </div>

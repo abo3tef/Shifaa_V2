@@ -63,3 +63,22 @@ export type CancelAppointmentRequest = { reason?: string };
 export type AlertStatus = "NEW" | "ACKNOWLEDGED" | "RESOLVED" | "DISMISSED";
 
 export type UpdateAlertStatusRequest = { status: AlertStatus };
+
+// Swagger: GET /notifications/unread-count example { count: 3 }
+export type UnreadNotificationsCount = { count: number };
+
+// Swagger: MessageResponseDto
+export type MessageResponse = { message: string };
+
+// Swagger: GET /online-visits/my query parameters (response has no schema yet).
+export type OnlineVisitStatus =
+  | "SCHEDULED"
+  | "ACTIVE"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export type OnlineVisitsQuery = {
+  page?: number;
+  limit?: number;
+  status?: OnlineVisitStatus;
+};

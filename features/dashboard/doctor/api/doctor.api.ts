@@ -4,7 +4,10 @@ import type {
   AppointmentStatus,
   AppNotification,
   CancelAppointmentRequest,
+  MessageResponse,
+  OnlineVisitsQuery,
   Paginated,
+  UnreadNotificationsCount,
   UpdateAlertStatusRequest,
 } from "../types/doctor.types";
 
@@ -48,6 +51,38 @@ export async function getNotifications(params?: {
     "/notifications",
     { params },
   );
+  return response.data;
+}
+
+export async function getAppointmentDetails(id: number): Promise<Appointment> {
+  const response = await apiClient.get<Appointment>(`/appointments/${id}`);
+  return response.data;
+}
+
+export async function getUnreadNotificationsCount(): Promise<UnreadNotificationsCount> {
+  const response = await apiClient.get<UnreadNotificationsCount>(
+    "/notifications/unread-count",
+  );
+  return response.data;
+}
+
+export async function markNotificationRead(id: number): Promise<AppNotification> {
+  const response = await apiClient.patch<AppNotification>(
+    `/notifications/${id}/read`,
+  );
+  return response.data;
+}
+
+export async function markAllNotificationsRead(): Promise<MessageResponse> {
+  const response = await apiClient.patch<MessageResponse>(
+    "/notifications/read-all",
+  );
+  return response.data;
+}
+
+// No response type is declared in Swagger; keep unknown until a real JSON sample is available.
+export async function getMyOnlineVisits(params?: OnlineVisitsQuery): Promise<unknown> {
+  const response = await apiClient.get<unknown>("/online-visits/my", { params });
   return response.data;
 }
 

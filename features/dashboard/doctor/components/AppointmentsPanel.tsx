@@ -1,13 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   useCancelAppointment,
   useConfirmAppointment,
   useDoctorAppointments,
 } from "../hooks/useDoctorDashboard";
+import { useRequestErrorLabel } from "../hooks/useRequestErrorLabel";
 import type { AppointmentStatus } from "../types/doctor.types";
-import { isForbidden } from "../utils/isForbidden";
+import { AppointmentDetailsDrawer } from "./AppointmentDetailsDrawer";
 
 const statusKey: Record<AppointmentStatus, string> = {
   PENDING: "pending",
@@ -20,9 +22,13 @@ const statusKey: Record<AppointmentStatus, string> = {
 export function AppointmentsPanel() {
   const t = useTranslations("Dashboard.doctor");
   const locale = useLocale();
+  const errorLabel = useRequestErrorLabel();
   const { data, isPending, isError, error } = useDoctorAppointments();
   const confirm = useConfirmAppointment();
   const cancel = useCancelAppointment();
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState<number | null>(
+    null,
+  );
 
   const dateFormat = new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -54,12 +60,12 @@ export function AppointmentsPanel() {
       )}
       {isError && (
         <p role="alert" className="mt-4 text-sm">
-          {isForbidden(error) ? t("forbidden") : t("error")}
+          {errorLabel(error)}
         </p>
       )}
       {(confirm.error || cancel.error) && (
         <p role="alert" className="mt-4 text-sm">
-          {t("actionError")}
+          {t("actionError")} {errorLabel(confirm.error ?? cancel.error)}
         </p>
       )}
       {data && data.items.length === 0 && (
@@ -88,6 +94,13 @@ export function AppointmentsPanel() {
               <span className="rounded-full bg-[var(--success)]/15 px-2.5 py-1 text-xs font-bold text-[var(--success-light)]">
                 {t(statusKey[appointment.status])}
               </span>
+              <button
+                type="button"
+                onClick={() => setSelectedAppointmentId(appointment.id)}
+                className="rounded-full border border-[var(--border-color)] px-3 py-1.5 text-xs font-semibold"
+              >
+                {t("details")}
+              </button>
               {appointment.status === "PENDING" && (
                 <span className="flex items-center gap-2">
                   <button
@@ -112,6 +125,11 @@ export function AppointmentsPanel() {
           ))}
         </div>
       )}
+
+      <AppointmentDetailsDrawer
+        appointmentId={selectedAppointmentId}
+        onClose={() => setSelectedAppointmentId(null)}
+      />
     </section>
   );
 }
