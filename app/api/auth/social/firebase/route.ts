@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import axios from "axios";
 import { serverApiClient } from "@/lib/api/server-client";
-import { setRefreshCookie } from "@/lib/auth/refresh-cookie";
+import { setSessionCookies } from "@/lib/auth/refresh-cookie";
 import type { AuthResponse } from "@/features/auth/types/auth.types";
 
 export async function POST(request: Request) {
@@ -26,7 +26,9 @@ export async function POST(request: Request) {
     );
     const { refreshToken, ...session } = response.data;
     const result = NextResponse.json(session, { status: response.status });
-    if (refreshToken) setRefreshCookie(result, refreshToken);
+    if (refreshToken && session.user?.role) {
+      setSessionCookies(result, refreshToken, session.user.role);
+    }
     return result;
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
