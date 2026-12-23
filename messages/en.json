@@ -2,6 +2,7 @@
   "Dashboard": {
     "patientLabel": "Patient dashboard",
     "doctorLabel": "Doctor dashboard",
+    "logout": "Log out",
     "patient": {
       "label": "Patient dashboard",
       "brand": "SHIFAA",
@@ -92,8 +93,6 @@
       "privacyNote": "Patient information is protected",
       "allPatients": "All patients",
       "startConsultation": "Start consultation",
-      "doctorTab": "Doctor dashboard",
-      "patientTab": "Patient dashboard",
       "welcome": "Welcome back",
       "greeting": "Good morning, Dr. {name}",
       "summary": "You have 12 patients today and 3 alerts that need review.",

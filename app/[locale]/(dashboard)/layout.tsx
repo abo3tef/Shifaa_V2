@@ -1,3 +1,4 @@
+import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { AuthGuard } from "@/features/auth/components/AuthGuard";
 
 export default function DashboardLayout({
@@ -5,5 +6,9 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AuthGuard>{children}</AuthGuard>;
+  return (
+    <AuthGuard>
+      <DashboardShell>{children}</DashboardShell>
+    </AuthGuard>
+  );
 }

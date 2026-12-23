@@ -2,6 +2,7 @@
   "Dashboard": {
     "patientLabel": "لوحة تحكم المريض",
     "doctorLabel": "لوحة تحكم الطبيب",
+    "logout": "تسجيل الخروج",
     "patient": {
       "label": "لوحة المريض",
       "brand": "شفاء",
@@ -92,8 +93,6 @@
       "privacyNote": "بيانات المرضى محمية",
       "allPatients": "كل المرضى",
       "startConsultation": "ابدأ استشارة",
-      "doctorTab": "لوحة الطبيب",
-      "patientTab": "لوحة المريض",
       "welcome": "مرحبًا بعودتك",
       "greeting": "صباح الخير يا دكتور {name}",
       "summary": "لديك 12 مريضًا اليوم و3 تنبيهات تحتاج إلى مراجعة.",
