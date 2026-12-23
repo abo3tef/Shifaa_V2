@@ -12,12 +12,10 @@ export async function POST() {
   const refreshToken = await getRefreshToken();
 
   if (!refreshToken) {
-    const result = NextResponse.json(
+    return NextResponse.json(
       { message: "Unable to refresh the session" },
       { status: 401 },
     );
-    clearRefreshCookie(result);
-    return result;
   }
 
   try {
