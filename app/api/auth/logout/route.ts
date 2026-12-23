@@ -1,7 +1,7 @@
 import axios from "axios";
 import { NextResponse } from "next/server";
 import { serverApiClient } from "@/lib/api/server-client";
-import { clearRefreshCookie, getRefreshToken } from "@/lib/auth/refresh-cookie";
+import { clearSessionCookies, getRefreshToken } from "@/lib/auth/refresh-cookie";
 
 export async function POST(request: Request) {
   const refreshToken = await getRefreshToken();
@@ -26,6 +26,6 @@ export async function POST(request: Request) {
   }
 
   const result = NextResponse.json(body, { status });
-  clearRefreshCookie(result);
+  clearSessionCookies(result);
   return result;
 }

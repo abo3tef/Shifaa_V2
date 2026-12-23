@@ -2,9 +2,9 @@ import axios from "axios";
 import { NextResponse } from "next/server";
 import { serverApiClient } from "@/lib/api/server-client";
 import {
-  clearRefreshCookie,
+  clearSessionCookies,
   getRefreshToken,
-  setRefreshCookie,
+  setSessionCookies,
 } from "@/lib/auth/refresh-cookie";
 import type { AuthResponse } from "@/features/auth/types/auth.types";
 
@@ -24,7 +24,9 @@ export async function POST() {
     });
     const { refreshToken: nextRefreshToken, ...session } = response.data;
     const result = NextResponse.json(session, { status: response.status });
-    if (nextRefreshToken) setRefreshCookie(result, nextRefreshToken);
+    if (nextRefreshToken && session.user?.role) {
+      setSessionCookies(result, nextRefreshToken, session.user.role);
+    }
     return result;
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
@@ -32,7 +34,7 @@ export async function POST() {
         error.response?.data || { message: "Unable to refresh the session" },
         { status: error.response?.status || 500 },
       );
-      if (error.response?.status === 401) clearRefreshCookie(result);
+      if (error.response?.status === 401) clearSessionCookies(result);
       return result;
     }
     return NextResponse.json(
