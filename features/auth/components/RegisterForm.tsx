@@ -142,7 +142,7 @@ function RegisterForm() {
   const handleGoogleSignIn = () => {
     googleSignIn(undefined, {
       onSuccess: (data) => {
-        setCredentials(data.user, data.accessToken, data.refreshToken);
+        setCredentials(data.user, data.accessToken);
         router.push(getDashboardPath(data.user.role));
       },
       onError: (error) => {

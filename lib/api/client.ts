@@ -1,8 +1,8 @@
 import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
-import type { AuthResponse } from "@/features/auth/types/auth.types";
 import { useStore } from "@/features/auth/store/auth.store";
+import { refreshSession } from "./session";
 
 type RetryableRequestConfig = InternalAxiosRequestConfig & {
   _authRetry?: boolean;
@@ -24,8 +24,6 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
-let refreshRequest: Promise<AuthResponse> | null = null;
-
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: unknown) => {
@@ -34,8 +32,6 @@ apiClient.interceptors.response.use(
     }
 
     const request = error.config as RetryableRequestConfig | undefined;
-    const { accessToken, refreshToken, setCredentials, clearCredentials } =
-      useStore.getState();
     const excludedPaths = [
       "/auth/login",
       "/auth/register",
@@ -51,8 +47,6 @@ apiClient.interceptors.response.use(
     if (
       !request ||
       request._authRetry ||
-      !accessToken ||
-      !refreshToken ||
       excludedPaths.some((path) => request.url?.includes(path))
     ) {
       return Promise.reject(error);
@@ -61,23 +55,12 @@ apiClient.interceptors.response.use(
     request._authRetry = true;
 
     try {
-      refreshRequest ??= axios
-        .post<AuthResponse>("/api/auth/refresh", { refreshToken })
-        .then(({ data }) => data)
-        .finally(() => {
-          refreshRequest = null;
-        });
-
-      const refreshed = await refreshRequest;
-      setCredentials(
-        refreshed.user,
-        refreshed.accessToken,
-        refreshed.refreshToken,
-      );
-      request.headers.set("Authorization", `Bearer ${refreshed.accessToken}`);
+      await refreshSession();
+      const accessToken = useStore.getState().accessToken;
+      if (!accessToken) return Promise.reject(error);
+      request.headers.set("Authorization", `Bearer ${accessToken}`);
       return apiClient(request);
     } catch (refreshError) {
-      clearCredentials();
       return Promise.reject(refreshError);
     }
   },

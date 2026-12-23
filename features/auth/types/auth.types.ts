@@ -53,10 +53,6 @@ export type ResetPasswordRequest = {
   newPassword: string;
 };
 
-export type RefreshTokenRequest = {
-  refreshToken: string;
-};
-
 export type ApiMessageResponse = {
   message: string;
 };
@@ -84,14 +80,10 @@ export type AuthTokens = {
   refreshToken: string;
 };
 
-export type VerifyEmailResponse = {
-  user: AuthUser;
-  accessToken: string;
-  refreshToken: string;
-};
-
 export type AuthResponse = {
   user: AuthUser;
   accessToken: string;
   refreshToken: string;
 };
+
+export type ClientAuthResponse = Omit<AuthResponse, "refreshToken">;

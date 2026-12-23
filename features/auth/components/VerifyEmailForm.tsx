@@ -48,7 +48,7 @@ function VerifyEmailForm() {
       {
         onSuccess: (data) => {
           toast.success(t("toasts.verifySuccess"));
-          setCredentials(data.user, data.accessToken, data.refreshToken);
+          setCredentials(data.user, data.accessToken);
           sessionStorage.removeItem("pending_verify_email");
           router.push(getDashboardPath(data.user.role));
         },

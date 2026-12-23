@@ -1,15 +1,22 @@
 import { NextResponse } from "next/server";
 import { serverApiClient } from "@/lib/api/server-client";
+import { setRefreshCookie } from "@/lib/auth/refresh-cookie";
+import type { AuthResponse } from "@/features/auth/types/auth.types";
 import axios from "axios";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const response = await serverApiClient.post("/auth/verify-email", body);
+    const response = await serverApiClient.post<AuthResponse>(
+      "/auth/verify-email",
+      body,
+    );
 
-    // Send the verification data to the server API
-    return NextResponse.json(response.data, { status: response.status });
+    const { refreshToken, ...session } = response.data;
+    const result = NextResponse.json(session, { status: response.status });
+    if (refreshToken) setRefreshCookie(result, refreshToken);
+    return result;
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
       return NextResponse.json(

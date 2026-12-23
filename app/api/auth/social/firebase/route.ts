@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import axios from "axios";
 import { serverApiClient } from "@/lib/api/server-client";
+import { setRefreshCookie } from "@/lib/auth/refresh-cookie";
+import type { AuthResponse } from "@/features/auth/types/auth.types";
 
 export async function POST(request: Request) {
   try {
@@ -18,12 +20,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const response = await serverApiClient.post(
+    const response = await serverApiClient.post<AuthResponse>(
       "/auth/social/firebase",
       body,
     );
-
-    return NextResponse.json(response.data, { status: response.status });
+    const { refreshToken, ...session } = response.data;
+    const result = NextResponse.json(session, { status: response.status });
+    if (refreshToken) setRefreshCookie(result, refreshToken);
+    return result;
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
       return NextResponse.json(

@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocale } from "next-intl";
 import { ToastContainer } from "react-toastify";
+import { SessionBootstrap } from "@/features/auth/components/SessionBootstrap";
 
 type ProvidersProps = {
   children: React.ReactNode;
@@ -27,6 +28,7 @@ export function Providers({ children }: ProvidersProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SessionBootstrap />
       {children}
       <ToastContainer
         position="top-center"

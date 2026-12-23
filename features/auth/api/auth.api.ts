@@ -2,26 +2,24 @@ import { apiClient } from "@/lib/api/client";
 
 import type {
   ApiMessageResponse,
-  AuthResponse,
+  ClientAuthResponse,
   ForgotPasswordRequest,
   LoginRequest,
-  RefreshTokenRequest,
   RegisterRequest,
   ResetPasswordRequest,
   SocialAuthRequest,
   VerifyEmailRequest,
-  VerifyEmailResponse,
 } from "../types/auth.types";
 
-export async function login(data: LoginRequest): Promise<AuthResponse> {
-  const response = await apiClient.post<AuthResponse>("/auth/login", data);
+export async function login(data: LoginRequest): Promise<ClientAuthResponse> {
+  const response = await apiClient.post<ClientAuthResponse>("/auth/login", data);
   return response.data;
 }
 
 export async function signInWithGoogle(
   data: SocialAuthRequest,
-): Promise<AuthResponse> {
-  const response = await apiClient.post<AuthResponse>(
+): Promise<ClientAuthResponse> {
+  const response = await apiClient.post<ClientAuthResponse>(
     "/auth/social/firebase",
     data,
   );
@@ -48,17 +46,8 @@ export async function resetPassword(
   return response.data;
 }
 
-export async function refreshAuthSession(
-  data: RefreshTokenRequest,
-): Promise<AuthResponse> {
-  const response = await apiClient.post<AuthResponse>("/auth/refresh", data);
-  return response.data;
-}
-
-export async function logout(refreshToken: string): Promise<ApiMessageResponse> {
-  const response = await apiClient.post<ApiMessageResponse>("/auth/logout", {
-    refreshToken,
-  });
+export async function logout(): Promise<ApiMessageResponse> {
+  const response = await apiClient.post<ApiMessageResponse>("/auth/logout");
   return response.data;
 }
 
@@ -75,8 +64,8 @@ export async function register(
 
 export async function verifyEmail(
   data: VerifyEmailRequest,
-): Promise<VerifyEmailResponse> {
-  const response = await apiClient.post<VerifyEmailResponse>(
+): Promise<ClientAuthResponse> {
+  const response = await apiClient.post<ClientAuthResponse>(
     "/auth/verify-email",
     data,
   );
