@@ -133,6 +133,10 @@
   --main-text-muted-color: #a9a8c2;
   --cart-item-background: #171628;
   --border-color: #26243d;
+  --dark-surface: #171628;
+  --dark-surface-raised: #24213f;
+  --dark-surface-hover: #201e36;
+  --dark-warning-surface: #382b21;
 }
 
 .dark {
